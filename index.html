@@ -3,11 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0d0b14">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Nexus Pro</title>
-  <link id="manifest-link" rel="manifest">
   <style>
     :root {
       --bg: #0d0b14;
@@ -21,57 +17,50 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; min-height: 100vh; transition: background 0.3s; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; min-height: 100vh; }
     
-    header { padding: 16px 20px; background: rgba(13, 11, 20, 0.92); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; }
+    header { padding: 16px 20px; background: #0d0b14; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.15rem; font-weight: 800; }
     .badge-pro { background: var(--accent); color: #fff; font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
     
     .container { padding: 14px; max-width: 520px; margin: 0 auto; }
-    .tab-content { display: none; animation: fadeIn 0.2s ease; }
+    .tab-content { display: none; }
     .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .card h2 { font-size: 0.92rem; margin-bottom: 12px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card h2 { font-size: 0.92rem; margin-bottom: 12px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
     
-    input, select, textarea, button { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 0.95rem; margin-bottom: 10px; }
+    input, select, textarea, button { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.95rem; margin-bottom: 10px; }
     textarea { resize: vertical; min-height: 75px; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    button.btn { background: var(--accent); color: #fff; font-weight: 700; border: none; cursor: pointer; margin-bottom: 0; transition: 0.15s; }
-    button.btn:active { transform: scale(0.98); opacity: 0.9; }
+    button.btn { background: var(--accent); color: #fff; font-weight: 700; border: none; cursor: pointer; margin-bottom: 0; }
     button.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; cursor: pointer; }
     
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .btn-green { background: var(--green); color: #fff; font-weight: 700; border: none; margin: 0; cursor: pointer; }
     .btn-red { background: var(--red); color: #fff; font-weight: 700; border: none; margin: 0; cursor: pointer; }
-    .btn-kiwify { background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 700; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 14px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25); }
+    .btn-kiwify { background: #10b981; color: #fff; font-weight: 700; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 14px; border-radius: 14px; margin-bottom: 14px; }
 
-    /* Pomodoro & Grafico */
-    .pomo-display { font-size: 2.6rem; font-weight: 800; text-align: center; color: var(--accent); font-variant-numeric: tabular-nums; margin: 6px 0 12px; }
-    .chart-box { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+    .pomo-display { font-size: 2.6rem; font-weight: 800; text-align: center; color: var(--accent); margin: 6px 0 12px; }
+    .chart-box { background: #09070e; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
     svg.chart { width: 100%; height: 140px; overflow: visible; }
     .pill { background: rgba(139, 92, 246, 0.2); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; }
 
-    /* Listas */
-    .item-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; background: rgba(0,0,0,0.3); border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
+    .item-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; background: #09070e; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
     .item-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
     .check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
     .done .check { background: var(--accent); }
     .done span { text-decoration: line-through; color: var(--muted); }
     .del-btn { background: none; border: none; color: var(--muted); width: auto; padding: 4px 8px; margin: 0; font-size: 1.15rem; cursor: pointer; }
 
-    /* Financeiro & Cofrinho */
     .balance-val { font-size: 2.1rem; font-weight: 800; color: var(--accent); text-align: center; margin: 4px 0 12px; }
-    .bar-track { height: 10px; background: rgba(0,0,0,0.4); border-radius: 10px; overflow: hidden; display: flex; margin: 8px 0; }
-    .bar-in { background: var(--green); height: 100%; transition: width 0.3s; }
-    .bar-out { background: var(--red); height: 100%; transition: width 0.3s; }
-    .bar-goal { background: var(--accent); height: 100%; transition: width 0.3s; }
+    .bar-track { height: 10px; background: #09070e; border-radius: 10px; overflow: hidden; display: flex; margin: 8px 0; }
+    .bar-in { background: var(--green); height: 100%; }
+    .bar-out { background: var(--red); height: 100%; }
+    .bar-goal { background: var(--accent); height: 100%; }
     .val-in { color: var(--green); font-weight: 700; }
     .val-out { color: var(--red); font-weight: 700; }
 
-    /* Easy Notes */
     .note-colors { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
     .n-color { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
     .n-color.selected { border-color: #fff; transform: scale(1.15); }
@@ -82,17 +71,14 @@
     .note-actions { display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px solid #ffffff15; padding-top: 6px; }
     .note-btn { background: none; border: none; color: #fff9; width: auto; padding: 2px 4px; margin: 0; font-size: 0.8rem; cursor: pointer; }
 
-    /* Perfil & Personalizacao */
-    .bio-preview { text-align: center; padding: 22px 16px; border-radius: 20px; background: linear-gradient(145deg, rgba(139,92,246,0.18), rgba(0,0,0,0.4)); border: 1px solid var(--accent); margin-bottom: 14px; }
+    .bio-preview { text-align: center; padding: 22px 16px; border-radius: 20px; background: #1e1633; border: 1px solid var(--accent); margin-bottom: 14px; }
     .avatar { width: 74px; height: 74px; border-radius: 50%; background: var(--accent); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
     .bio-link { display: block; padding: 11px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; }
-    .theme-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.3); color: var(--text); font-size: 0.8rem; cursor: pointer; margin: 0; }
+    .theme-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.8rem; cursor: pointer; margin: 0; }
 
-    /* Tela de Bloqueio PIN */
     #pinOverlay { position: fixed; inset: 0; background: #09070e; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     #pinOverlay.show { display: flex; }
 
-    /* Navegacao Inferior */
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: #130f21; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 20; }
     nav button { background: none; border: none; color: var(--muted); width: auto; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; cursor: pointer; }
     nav button.active { color: var(--accent); font-weight: 700; }
@@ -101,7 +87,6 @@
 </head>
 <body>
 
-  <!-- TELA DE PIN (SE ATIVADO) -->
   <div id="pinOverlay">
     <div style="font-size:3rem; margin-bottom:10px;">&#128274;</div>
     <h2 style="margin-bottom:6px;">Nexus Bloqueado</h2>
@@ -122,7 +107,6 @@
   </header>
 
   <div class="container">
-    <!-- ABA 1: TREINO, GRAFICO & POMODORO -->
     <div id="tab-treino" class="tab-content active">
       <div class="card">
         <h2>Grafico de Rendimento <span class="pill" id="scoreBadge">Pontos: 0</span></h2>
@@ -161,7 +145,6 @@
       </div>
     </div>
 
-    <!-- ABA 2: FINANCAS, COFRINHO & KIWIFY -->
     <div id="tab-financas" class="tab-content">
       <a href="https://kiwify.com.br" target="_blank" class="btn-kiwify">
         <span>&#128640;</span> Abrir Painel Oficial Kiwify
@@ -210,7 +193,6 @@
       </div>
     </div>
 
-    <!-- ABA 3: EASY NOTES PRO -->
     <div id="tab-notas" class="tab-content">
       <div class="card">
         <h2>Nova Nota Rapida</h2>
@@ -231,11 +213,10 @@
         <button class="btn" onclick="addNote()">+ Salvar Nota</button>
       </div>
 
-      <input type="text" id="searchNotes" placeholder="&#128269; Buscar nas suas notas..." oninput="renderNotes()">
+      <input type="text" id="searchNotes" placeholder="Buscar nas suas notas..." oninput="renderNotes()">
       <div class="notes-grid" id="notesGrid"></div>
     </div>
 
-    <!-- ABA 4: PERFIL & PERSONALIZACAO TOTAL -->
     <div id="tab-perfil" class="tab-content">
       <div class="bio-preview">
         <div class="avatar" id="prevAvatar">&#128156;</div>
@@ -289,20 +270,10 @@
     <button class="active" onclick="switchTab('treino', 'Treino & Foco', this)"><span class="icon">&#128200;</span>Treino</button>
     <button onclick="switchTab('financas', 'Financas & Kiwify', this)"><span class="icon">&#128176;</span>Kiwify</button>
     <button onclick="switchTab('notas', 'Easy Notes', this)"><span class="icon">&#128221;</span>Notas</button>
-    <button onclick="switchTab('perfil', 'Perfil & Ajustes', this)"><span class="icon">&#9881;&#65039;</span>Ajustes</button>
+    <button onclick="switchTab('perfil', 'Perfil & Ajustes', this)"><span class="icon">&#9881;</span>Ajustes</button>
   </nav>
 
   <script>
-    // Manifesto PWA
-    const iconSvg = `<svg xmlns="http://w3.org" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#171326"/><circle cx="256" cy="256" r="140" fill="#8b5cf6"/><text x="256" y="310" font-size="180" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">N</text></svg>`;
-    const manifest = {
-      name: 'Nexus Pro', short_name: 'Nexus', start_url: window.location.href, display: 'standalone',
-      background_color: '#0d0b14', theme_color: '#0d0b14',
-      icons: [{ src: 'data:image/svg+xml;base64,' + btoa(iconSvg), sizes: '512x512', type: 'image/svg+xml' }]
-    };
-    document.getElementById('manifest-link').setAttribute('href', URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' })));
-
-    // Estado Global
     let state = JSON.parse(localStorage.getItem('nexusMasterPro')) || {
       accent: '#8b5cf6', bg: '#0d0b14', card: '#171326', font: '-apple-system, BlinkMacSystemFont, sans-serif',
       pin: '', workoutHistory: [0],
@@ -314,6 +285,46 @@
     let selectedNoteColor = '#1e1633';
     let unlockedPrivate = false;
 
-    function save() { localStorage.setItem('nexusMasterPro', JSON.stringify(state)); }
+    function save() { try { localStorage.setItem('nexusMasterPro', JSON.stringify(state)); } catch(e) {} }
 
-  
+    function setAccent(c) { state.accent = c; document.documentElement.style.setProperty('--accent', c); save(); renderChart(); }
+    function setBg(bg, card) { state.bg = bg; state.card = card; document.documentElement.style.setProperty('--bg', bg); document.documentElement.style.setProperty('--card', card); save(); }
+    function setFont(f) { state.font = f; document.documentElement.style.setProperty('--font', f); save(); }
+
+    if (state.pin) document.getElementById('pinOverlay').classList.add('show');
+    function savePin() {
+      const p = document.getElementById('newPinInput').value.trim();
+      if (p.length !== 4 && p.length !== 0) return alert('Digite 4 numeros ou deixe vazio para remover.');
+      state.pin = p; save();
+      alert(p ? 'PIN ativado com sucesso!' : 'PIN removido!');
+      document.getElementById('newPinInput').value = '';
+    }
+    function unlockApp() {
+      if (document.getElementById('pinUnlockInput').value === state.pin) {
+        document.getElementById('pinOverlay').classList.remove('show');
+        unlockedPrivate = true; renderNotes();
+      } else {
+        document.getElementById('pinError').innerText = 'PIN incorreto!';
+      }
+    }
+
+    function switchTab(tabId, title, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.getElementById('headerTitle').innerText = title;
+      btn.classList.add('active');
+    }
+
+    let pomoSec = 1500, pomoInterval = null;
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+      const s = String(pomoSec % 60).padStart(2, '0');
+      document.getElementById('pomoTimer').innerText = `${m}:${s}`;
+    }
+    function startPomo() {
+      if (pomoInterval) return;
+      document.getElementById('pomoStatus').innerText = 'Focando...';
+      pomoInterval = setInterval(() => {
+        if (pomoSec > 0) { pomoSec--; updatePomoUI(); }
+        else { clearInterval(pomoInterval); pomoInterval 

@@ -1,349 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Nexus Pro</title>
-  <style>
-    :root {
-      --bg: #0d0b14;
-      --card: #171326;
-      --accent: #8b5cf6;
-      --text: #f3f0ff;
-      --muted: #9b92b8;
-      --border: #2a2244;
-      --green: #10b981;
-      --red: #ef4444;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 95px; min-height: 100vh; }
-    
-    header { padding: 16px 20px; background: #0d0b14; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 1.15rem; font-weight: 800; }
-    .badge-pro { background: var(--accent); color: #fff; font-size: 0.65rem; padding: 2px 6px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
-    
-    .container { padding: 14px; max-width: 520px; margin: 0 auto; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-    .card h2 { font-size: 0.92rem; margin-bottom: 12px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; align-items: center; text-transform: uppercase; }
-    
-    input, select, textarea, button { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.95rem; margin-bottom: 10px; }
-    textarea { resize: vertical; min-height: 75px; }
-    button { cursor: pointer; touch-action: manipulation; }
-    button.btn { background: var(--accent); color: #fff; font-weight: 700; border: none; margin-bottom: 0; }
-    button.btn:active { opacity: 0.8; }
-    button.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
-    
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .btn-green { background: var(--green); color: #fff; font-weight: 700; border: none; margin: 0; }
-    .btn-red { background: var(--red); color: #fff; font-weight: 700; border: none; margin: 0; }
-    .btn-kiwify { background: #10b981; color: #fff; font-weight: 700; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 14px; border-radius: 14px; margin-bottom: 14px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0b14">
+<title>Nexus Pro — Evolução Total</title>
+<style>
+:root{--bg:#0d0b14;--card:#171326;--accent:#8b5cf6;--text:#f3f0ff;--muted:#a69cbe;--border:#302747;--green:#10b981;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:#0d0b14ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.15rem;margin:0;font-weight:850}h2{font-size:.9rem;text-transform:uppercase;color:var(--muted);margin:0 0 13px}
+.pro{font-size:.65rem;background:var(--accent);padding:3px 7px;border-radius:7px;margin-left:5px}
+main{max-width:650px;margin:auto;padding:14px}.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:16px;margin-bottom:13px}
+.hero{background:linear-gradient(135deg,#241744,#171326 65%);border-color:#6546a3}
+.small{font-size:.82rem;color:var(--muted)}.muted{color:var(--muted)}.big{font-size:2rem;font-weight:850;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#0e0b17;border:1px solid var(--border);border-radius:13px;padding:12px}.stat b{display:block;font-size:1.25rem}
+input,select,textarea,button{font:inherit;border-radius:11px;padding:12px;border:1px solid var(--border);background:#0d0a15;color:var(--text);width:100%;margin:5px 0}
+textarea{min-height:85px;resize:vertical}button{cursor:pointer;font-weight:700}.primary{background:var(--accent);border:0;color:white}.good{background:var(--green);border:0;color:white}.danger{background:#55202a;border:1px solid #873444}.ghost{background:transparent;border-color:var(--accent);color:#c4adff}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row .grow{flex:1}.row button{width:auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#130f21;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 2px calc(9px + env(safe-area-inset-bottom));z-index:8}
+nav button{width:25%;background:none;border:0;color:var(--muted);padding:5px 1px;margin:0;font-size:.68rem}nav button.active{color:#c4adff}nav span{display:block;font-size:1.2rem;margin-bottom:3px}
+.item{display:flex;gap:9px;align-items:center;background:#0e0b17;border:1px solid var(--border);border-radius:12px;padding:10px;margin:7px 0}
+.item input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--accent)}.item .grow{flex:1}.item button{width:auto;margin:0;padding:5px 9px}
+.pill{font-size:.72rem;background:#332451;color:#d9caff;padding:4px 8px;border-radius:20px}
+.bar{height:9px;background:#09070e;border-radius:20px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.72rem;padding:15px}
 
-    .pomo-display { font-size: 2.6rem; font-weight: 800; text-align: center; color: var(--accent); margin: 6px 0 12px; }
-    .chart-box { background: #09070e; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 12px; }
-    svg.chart { width: 100%; height: 140px; overflow: visible; }
-    .pill { background: rgba(139, 92, 246, 0.2); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; }
+/* Visual refinado: painel premium roxo, com controles reais */
+body{
+ background:
+ radial-gradient(ellipse at 12% -8%,rgba(139,92,246,.22),transparent 34%),
+ radial-gradient(ellipse at 100% 35%,rgba(91,33,182,.12),transparent 30%),
+ var(--bg);
+}
+header{background:rgba(13,11,20,.88);box-shadow:0 8px 30px #0005}
+header h1{letter-spacing:-.035em}
+main{padding-top:18px}
+.card{
+ background:linear-gradient(145deg,rgba(31,24,52,.98),rgba(20,16,34,.98));
+ border-color:#392d57;
+ box-shadow:0 12px 28px #0003;
+ transition:transform .18s ease,border-color .18s ease;
+}
+.card:active{transform:scale(.995)}
+.hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(125deg,#39216d 0%,#21163c 52%,#171326 100%);
+ border:1px solid #7550b8;
+ box-shadow:0 15px 38px #6d28d933;
+}
+.hero:after{
+ content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+ right:-75px;top:-85px;background:#a78bfa22;filter:blur(2px);
+}
+.hero>*{position:relative;z-index:1}
+.big{letter-spacing:-.045em;text-shadow:0 0 24px #a78bfa33}
+.stat{
+ background:linear-gradient(145deg,#171126,#100d19);
+ border-color:#3a2d55;min-height:86px;
+}
+.stat b{margin-top:5px}
+button{
+ transition:transform .12s ease,filter .12s ease,background .12s ease;
+}
+button:active{transform:scale(.97);filter:brightness(1.18)}
+.primary{
+ background:linear-gradient(135deg,#9b72ff,#7542df);
+ box-shadow:0 6px 16px #8b5cf633;
+}
+.good{background:linear-gradient(135deg,#10b981,#059669)}
+.ghost{background:#211934;border-color:#6e4aa9;color:#d8c7ff}
+.danger{background:#351923;border-color:#743447;color:#ffb8c4}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #8b5cf6;outline-offset:1px;border-color:#a78bfa;
+}
+.item{
+ background:linear-gradient(110deg,#100d19,#171126);
+ border-color:#382b50;
+}
+nav{
+ background:rgba(19,15,33,.96);backdrop-filter:blur(16px);
+ box-shadow:0 -10px 30px #0004;padding-top:9px;
+}
+nav button{border-radius:12px;transition:background .15s ease}
+nav button.active{background:#352456;color:#e4d7ff}
+nav button span{filter:drop-shadow(0 0 7px #a78bfa55)}
+.pill{background:#3b2a5b;color:#e1d4ff;border:1px solid #63478e}
+.bar{background:#090711;border:1px solid #34264c;height:10px}
+.bar i{background:linear-gradient(90deg,#7c3aed,#c4a5ff)}
+.small{line-height:1.45}
+@media(min-width:560px){
+ main{padding-top:24px}
+ .card{padding:19px}
+}
 
-    .item-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; background: #09070e; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; padding: 4px 0; }
-    .check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-    .done .check { background: var(--accent); }
-    .done span { text-decoration: line-through; color: var(--muted); }
-    .del-btn { background: none; border: none; color: var(--muted); width: auto; padding: 6px 10px; margin: 0; font-size: 1.2rem; }
-
-    .balance-val { font-size: 2.1rem; font-weight: 800; color: var(--accent); text-align: center; margin: 4px 0 12px; }
-    .bar-track { height: 10px; background: #09070e; border-radius: 10px; overflow: hidden; display: flex; margin: 8px 0; }
-    .bar-in { background: var(--green); height: 100%; }
-    .bar-out { background: var(--red); height: 100%; }
-    .bar-goal { background: var(--accent); height: 100%; }
-    .val-in { color: var(--green); font-weight: 700; }
-    .val-out { color: var(--red); font-weight: 700; }
-
-    .note-colors { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
-    .n-color { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; }
-    .n-color.selected { border-color: #fff; transform: scale(1.15); }
-    .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .note-card { border-radius: 14px; padding: 14px; border: 1px solid #ffffff1a; display: flex; flex-direction: column; justify-content: space-between; min-height: 125px; word-break: break-word; }
-    .note-card h3 { font-size: 0.95rem; margin-bottom: 6px; color: #fff; }
-    .note-card p { font-size: 0.85rem; color: #e2e8f0; white-space: pre-wrap; line-height: 1.35; }
-    .note-actions { display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px solid #ffffff15; padding-top: 6px; }
-    .note-btn { background: none; border: none; color: #fff9; width: auto; padding: 4px 6px; margin: 0; font-size: 0.85rem; }
-
-    .bio-preview { text-align: center; padding: 22px 16px; border-radius: 20px; background: #1e1633; border: 1px solid var(--accent); margin-bottom: 14px; }
-    .avatar { width: 74px; height: 74px; border-radius: 50%; background: var(--accent); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-    .bio-link { display: block; padding: 11px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; }
-    .theme-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.8rem; margin: 0; }
-
-    #pinOverlay { position: fixed; inset: 0; background: #09070e; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-    #pinOverlay.show { display: flex; }
-
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #130f21; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 50; }
-    nav button { background: none; border: none; color: var(--muted); flex: 1; margin: 0; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; }
-    nav button.active { color: var(--accent); font-weight: 700; }
-    nav span.icon { font-size: 1.3rem; pointer-events: none; }
-  </style>
+</style>
 </head>
 <body>
+<header><div><h1 id="heading">Minha evolução</h1><span class="pro">NEXUS PRO</span></div><span class="pill" id="today"></span></header>
+<main>
+<section id="home" class="tab active">
+ <div class="card hero">
+  <div class="small">UM DIA DE CADA VEZ</div><h2 style="color:#fff;margin:6px 0">Bem-vindo à sua evolução.</h2>
+  <div class="big" id="points">0 XP</div><div class="small">Pontos conquistados ao concluir tarefas e registrar atividades.</div>
+  <div class="bar"><i id="xpbar" style="width:0%"></i></div><div class="small" id="level">Nível 1 · Começando</div>
+ </div>
+ <div class="grid">
+  <div class="stat"><span class="small">Hábitos concluídos</span><b id="habitStat">0</b></div>
+  <div class="stat"><span class="small">Atividades registradas</span><b id="activityStat">0</b></div>
+  <div class="stat"><span class="small">Sessões de foco</span><b id="focusStat">0</b></div>
+  <div class="stat"><span class="small">Saldo registrado</span><b id="moneyStat">R$ 0,00</b></div>
+ </div>
+ <div class="card"><h2>Prioridades de hoje</h2><div id="todayList" class="small">Adicione hábitos na aba Rotina.</div></div>
+ <div class="card"><h2>Frase do dia</h2><p id="quote">Consistência vale mais que perfeição.</p><button class="ghost" onclick="newQuote()">Outra frase</button></div>
+</section>
 
-  <div id="pinOverlay">
-    <div style="font-size:3rem; margin-bottom:10px;">&#128274;</div>
-    <h2 style="margin-bottom:6px;">Nexus Bloqueado</h2>
-    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">Digite seu PIN de 4 digitos</p>
-    <input type="password" id="pinUnlockInput" maxlength="4" inputmode="numeric" placeholder="****" style="max-width:180px; text-align:center; font-size:1.5rem; letter-spacing:8px;">
-    <button class="btn" id="btnUnlock" style="max-width:180px;">Entrar</button>
-    <p id="pinError" style="color:var(--red); font-size:0.85rem; margin-top:10px;"></p>
-  </div>
+<section id="routine" class="tab">
+ <div class="card"><h2>Rotina e hábitos</h2><p class="small">Escolha hábitos realistas. Descanso e pausas também fazem parte de uma boa rotina.</p>
+  <div class="row"><input class="grow" id="habitName" placeholder="Ex.: Preparar mochila"><select id="habitCategory" style="max-width:125px"><option>Disciplina</option><option>Estudos</option><option>Futebol</option><option>Bem-estar</option></select></div>
+  <button class="primary" onclick="addHabit()">Adicionar hábito</button><div id="habits"></div>
+ </div>
+ <div class="card"><h2>Registro de atividades</h2>
+  <div class="row"><select id="activityType" class="grow"><option>Futebol</option><option>Corrida leve</option><option>Mobilidade</option><option>Leitura</option><option>Estudo</option><option>Outra atividade</option></select><input id="activityMinutes" type="number" min="1" max="300" placeholder="Minutos" style="max-width:115px"></div>
+  <textarea id="activityNote" placeholder="Como foi? (opcional)"></textarea><button class="primary" onclick="addActivity()">Salvar atividade</button><div id="activities"></div>
+ </div>
+</section>
 
-  <header>
-    <div><h1 id="headerTitle" style="display:inline;">Treino & Foco</h1><span class="badge-pro">PRO</span></div>
-    <div style="display:flex; gap:10px;">
-      <div class="accent-dot" data-color="#8b5cf6" style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;"></div>
-      <div class="accent-dot" data-color="#ec4899" style="width:20px;height:20px;border-radius:50%;background:#ec4899;"></div>
-      <div class="accent-dot" data-color="#06b6d4" style="width:20px;height:20px;border-radius:50%;background:#06b6d4;"></div>
-      <div class="accent-dot" data-color="#10b981" style="width:20px;height:20px;border-radius:50%;background:#10b981;"></div>
-    </div>
-  </header>
+<section id="study" class="tab">
+ <div class="card"><h2>Estudos e foco</h2><p class="small">Use blocos de foco com pausas. Ajuste o tempo ao que funciona para você.</p>
+  <div class="big" style="text-align:center" id="timer">25:00</div>
+  <div class="row"><button class="primary grow" onclick="startTimer()">Iniciar</button><button class="ghost grow" onclick="pauseTimer()">Pausar</button><button class="ghost grow" onclick="resetTimer()">Zerar</button></div>
+  <div class="row"><button class="ghost grow" onclick="setTimer(15)">15 min</button><button class="ghost grow" onclick="setTimer(25)">25 min</button><button class="ghost grow" onclick="setTimer(45)">45 min</button></div>
+  <div class="small" id="timerStatus">Pronto para começar.</div>
+ </div>
+ <div class="card"><h2>Lista de estudos</h2><input id="studyName" placeholder="Matéria ou tarefa"><button class="primary" onclick="addStudy()">Adicionar tarefa</button><div id="studies"></div></div>
+ <div class="card"><h2>Leitura</h2><div class="row"><input id="bookName" class="grow" placeholder="Livro ou assunto"><input id="pages" type="number" min="1" placeholder="Páginas" style="max-width:100px"></div><button class="ghost" onclick="addReading()">Registrar leitura</button><div id="reading"></div></div>
+</section>
 
-  <div class="container">
-    <!-- ABA 1 -->
-    <div id="tab-treino" class="tab-content active">
-      <div class="card">
-        <h2>Grafico de Rendimento <span class="pill" id="scoreBadge">Pontos: 0</span></h2>
-        <div class="chart-box">
-          <svg class="chart" id="workoutChart" viewBox="0 0 300 115"></svg>
-        </div>
-        <div class="row-2">
-          <button class="btn-green" id="btnTreinei">&#10003; Treinei (+1)</button>
-          <button class="btn-red" id="btnFaltei">&#10005; Faltei (-1)</button>
-        </div>
-        <button class="del-btn" id="btnResetChart" style="width:100%; font-size:0.8rem; margin-top:6px;">Zerar grafico</button>
-      </div>
+<section id="money" class="tab">
+ <div class="card"><h2>Organização do dinheiro</h2><p class="small">Registre valores recebidos e gastos para entender seu orçamento.</p><div class="big" id="balance">R$ 0,00</div><div class="grid"><div class="stat"><span class="small">Entradas</span><b id="income">R$ 0,00</b></div><div class="stat"><span class="small">Gastos</span><b id="expense">R$ 0,00</b></div></div></div>
+ <div class="card"><h2>Novo registro</h2><input id="moneyDesc" placeholder="Descrição"><div class="row"><input id="moneyValue" type="number" min="0.01" step=".01" placeholder="Valor (R$)" class="grow"><select id="moneyType" style="max-width:125px"><option value="in">Entrada</option><option value="out">Gasto</option></select></div><button class="primary" onclick="addMoney()">Salvar registro</button><div id="moneyList"></div></div>
+ <div class="card"><h2>Meta de economia</h2><input id="goalName" placeholder="Ex.: Guardar para um objetivo"><div class="row"><input id="goalTarget" type="number" min="1" placeholder="Valor desejado" class="grow"><input id="goalSaved" type="number" min="0" placeholder="Já guardado" class="grow"></div><button class="ghost" onclick="saveGoal()">Atualizar meta</button><div id="goalView" class="small"></div></div>
+</section>
 
-      <div class="card">
-        <h2>Timer Pomodoro (Foco) <span class="pill" id="pomoStatus">Pronto</span></h2>
-        <div class="pomo-display" id="pomoTimer">25:00</div>
-        <div class="row-3">
-          <button class="btn" id="btnPomoStart">Iniciar</button>
-          <button class="theme-btn" id="btnPomoPause">Pausar</button>
-          <button class="theme-btn" id="btnPomoReset">Zerar</button>
-        </div>
-      </div>
+<section id="notes" class="tab">
+ <div class="card"><h2>Anotações e ideias</h2><input id="noteTitle" placeholder="Título"><textarea id="noteText" placeholder="Escreva suas ideias, aprendizados ou lembretes..."></textarea><button class="primary" onclick="addNote()">Salvar nota</button></div>
+ <div class="card"><input id="noteSearch" placeholder="Buscar notas..." oninput="renderNotes()"><div id="notesList"></div></div>
+</section>
 
-      <div class="card">
-        <h2>Tarefas & Metas Diarias</h2>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="habitInput" placeholder="Nova meta..." style="margin-bottom:0;">
-          <select id="habitPrio" style="width:115px; margin-bottom:0;">
-            <option value="Alta">Alta</option>
-            <option value="Media" selected>Media</option>
-            <option value="Baixa">Baixa</option>
-          </select>
-        </div>
-        <button class="btn" id="btnAddHabit" style="margin-top:10px;">+ Adicionar Meta</button>
-        <div id="habitList" style="margin-top:12px;"></div>
-      </div>
-    </div>
-
-    <!-- ABA 2 -->
-    <div id="tab-financas" class="tab-content">
-      <a href="https://kiwify.com.br" target="_blank" class="btn-kiwify">
-        <span>&#128640;</span> Abrir Painel Oficial Kiwify
-      </a>
-
-      <div class="card">
-        <h2>Saldo & Fluxo Mensal</h2>
-        <div class="balance-val" id="totalBalance">R$ 0,00</div>
-        <div class="bar-track">
-          <div class="bar-in" id="barIn" style="width:50%"></div>
-          <div class="bar-out" id="barOut" style="width:50%"></div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
-          <span class="val-in" id="txtIn">Entradas: R$ 0,00</span>
-          <span class="val-out" id="txtOut">Saidas: R$ 0,00</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Cofrinho / Meta de Economia <span class="pill" id="goalPct">0%</span></h2>
-        <p id="goalTitleDisplay" style="font-size:0.9rem; margin-bottom:6px; font-weight:600;">Meta: Nenhuma definida</p>
-        <div class="bar-track"><div class="bar-goal" id="barGoal" style="width:0%"></div></div>
-        <p id="goalNumbers" style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">R$ 0,00 / R$ 0,00</p>
-        <div class="row-2">
-          <input type="text" id="goalName" placeholder="Nome (Ex: Moto/PC)">
-          <input type="number" id="goalTarget" placeholder="Valor Meta (R$)">
-        </div>
-        <div class="row-2">
-          <button class="theme-btn" id="btnSetGoal">Definir Meta</button>
-          <button class="btn" id="btnAddGoal">+ Guardar R$ 50</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Registrar Venda ou Gasto</h2>
-        <input type="text" id="finDesc" placeholder="Descricao (Ex: Venda Kiwify, Conta)">
-        <div class="row-2">
-          <input type="number" id="finVal" placeholder="Valor (R$)" step="0.01">
-          <select id="finType">
-            <option value="in">+ Entrada / Venda</option>
-            <option value="out">- Saida / Gasto</option>
-          </select>
-        </div>
-        <button class="btn" id="btnAddFin">Salvar Registro</button>
-        <div id="finList" style="margin-top:12px;"></div>
-      </div>
-    </div>
-
-    <!-- ABA 3 -->
-    <div id="tab-notas" class="tab-content">
-      <div class="card">
-        <h2>Nova Nota Rapida</h2>
-        <input type="text" id="noteTitle" placeholder="Titulo da nota...">
-        <textarea id="noteBody" placeholder="Escreva suas anotacoes, senhas ou ideias..."></textarea>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <div class="note-colors" style="margin-bottom:0;">
-            <div class="n-color selected" data-bg="#1e1633" style="background:#1e1633"></div>
-            <div class="n-color" data-bg="#31102f" style="background:#31102f"></div>
-            <div class="n-color" data-bg="#0f293a" style="background:#0f293a"></div>
-            <div class="n-color" data-bg="#0f2e24" style="background:#0f2e24"></div>
-            <div class="n-color" data-bg="#38260e" style="background:#38260e"></div>
-          </div>
-          <label style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
-            <input type="checkbox" id="notePrivate" style="width:auto; margin:0;"> Privada (PIN)
-          </label>
-        </div>
-        <button class="btn" id="btnAddNote">+ Salvar Nota</button>
-      </div>
-
-      <input type="text" id="searchNotes" placeholder="Buscar nas suas notas...">
-      <div class="notes-grid" id="notesGrid"></div>
-    </div>
-
-    <!-- ABA 4 -->
-    <div id="tab-perfil" class="tab-content">
-      <div class="bio-preview">
-        <div class="avatar" id="prevAvatar">&#128156;</div>
-        <h3 id="prevName">Meu Perfil</h3>
-        <p id="prevBio" style="color: var(--muted); font-size: 0.9rem; margin-top: 4px;">Personalize seus dados abaixo</p>
-        <div id="prevLinks"></div>
-      </div>
-
-      <div class="card">
-        <h2>Aparencia & Temas</h2>
-        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Fundo do Aplicativo:</p>
-        <div class="row-3" style="margin-bottom:12px;">
-          <button class="theme-btn bg-opt" data-bg="#0d0b14" data-card="#171326">Roxo Escuro</button>
-          <button class="theme-btn bg-opt" data-bg="#000000" data-card="#111111">AMOLED Preto</button>
-          <button class="theme-btn bg-opt" data-bg="#09111e" data-card="#111d33">Azul Noite</button>
-        </div>
-        <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Estilo de Fonte:</p>
-        <div class="row-3">
-          <button class="theme-btn font-opt" data-font="-apple-system, BlinkMacSystemFont, sans-serif">Moderna</button>
-          <button class="theme-btn font-opt" data-font="monospace">Hacker / Tech</button>
-          <button class="theme-btn font-opt" data-font="Georgia, serif">Classica</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Seguranca & Backup</h2>
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="Criar PIN (4 digitos)" style="margin-bottom:0;">
-          <button class="btn" id="btnSavePin" style="width:120px;">Salvar PIN</button>
-        </div>
-        <div class="row-2">
-          <button class="btn-outline" id="btnExport">Baixar Backup</button>
-          <button class="btn-outline" id="btnImportTrigger">Restaurar Backup</button>
-          <input type="file" id="importFile" accept=".json" style="display:none;">
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Editar Cartao Digital</h2>
-        <input type="text" id="inpEmoji" placeholder="Emoji do Avatar">
-        <input type="text" id="inpName" placeholder="Seu Nome">
-        <input type="text" id="inpBio" placeholder="Sua Bio curta">
-        <input type="text" id="inpLinkTitle" placeholder="Nome do Botao (Ex: Kiwify / Instagram)">
-        <input type="url" id="inpLinkUrl" placeholder="Link (Ex: https://...)">
-        <button class="btn" id="btnAddLink">+ Adicionar Botao de Link</button>
-      </div>
-    </div>
-  </div>
-
-  <nav id="bottomNav">
-    <button class="nav-btn active" data-tab="treino" data-title="Treino & Foco"><span class="icon">&#128200;</span>Treino</button>
-    <button class="nav-btn" data-tab="financas" data-title="Financas & Kiwify"><span class="icon">&#128176;</span>Kiwify</button>
-    <button class="nav-btn" data-tab="notas" data-title="Easy Notes"><span class="icon">&#128221;</span>Notas</button>
-    <button class="nav-btn" data-tab="perfil" data-title="Perfil & Ajustes"><span class="icon">&#9881;&#65039;</span>Ajustes</button>
-  </nav>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var memStore = {};
-      function getStorage(key) {
-        try { return localStorage.getItem(key); } catch(e) { return memStore[key] || null; }
-      }
-      function setStorage(key, val) {
-        try { localStorage.setItem(key, val); } catch(e) { memStore[key] = val; }
-      }
-
-      var savedData = null;
-      try { savedData = JSON.parse(getStorage('nexusMasterProV3')); } catch(e) {}
-
-      var state = savedData || {
-        accent: '#8b5cf6', bg: '#0d0b14', card: '#171326', font: '-apple-system, BlinkMacSystemFont, sans-serif',
-        pin: '', workoutHistory: [0],
-        habits: [{ text: 'Treino do dia', prio: 'Alta', done: false }],
-        finances: [], goal: { name: 'Meta Principal', target: 1000, current: 0 },
-        notes: [{ title: 'Ideias de Vendas', body: 'Anotar estrategias da Kiwify aqui.', color: '#1e1633', pinned: true, priv: false }],
-        profile: { emoji: '💜', name: 'Nexus User', bio: 'Foco, Treino & Resultados', links: [] }
-      };
-
-      var selectedNoteColor = '#1e1633';
-      var unlockedPrivate = false;
-
-      function save() { setStorage('nexusMasterProV3', JSON.stringify(state)); }
-
-      function applyTheme() {
-        document.documentElement.style.setProperty('--accent', state.accent);
-        document.documentElement.style.setProperty('--bg', state.bg);
-        document.documentElement.style.setProperty('--card', state.card);
-        document.documentElement.style.setProperty('--font', state.font);
-      }
-
-      // Navegacao entre abas
-      document.querySelectorAll('.nav-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var tabId = this.getAttribute('data-tab');
-          var title = this.getAttribute('data-title');
-          document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
-          document.querySelectorAll('.nav-btn').forEach(function(el) { el.classList.remove('active'); });
-          document.getElementById('tab-' + tabId).classList.add('active');
-          document.getElementById('headerTitle').innerText = title;
-          this.classList.add('active');
-        });
-      });
-
-      // Cores do topo
-      document.querySelectorAll('.accent-dot').forEach(function(dot) {
-        dot.addEventListener('click', function() {
-          state.accent = this.getAttribute('data-color');
-          applyTheme(); save(); renderChart();
-        });
-      });
-
-      // PIN
-      if (state.pin) document.getElementById('pinOverlay').classList.add('show');
-      document.getElementById('btnSavePin').addEventListener('click', function() {
-        var p = document.getElementById('newPinInput').value.trim();
-        if (p.length !== 4 && p.length !== 0) return alert('Digite 4 numeros ou deixe vazio para remover.');
-        state.pin = p; save();
-        alert(p ? 'PIN ativado!' : 'PIN removido!');
-        document.getElementById('newPinInput').value = '';
-      });
-      document.getElementById('btnUnlock').addEventListener('click', function() {
-        if (document.getElementById('pinUnlockInput').value === state.pin) {
-          document.getElementById('pinOverlay').classList.remove('show');
-        
+<section id="settings" class="tab">
+ <div class="card"><h2>Personalização</h2><label class="small">Cor principal</label><div class="row"><button class="ghost" onclick="accent('#8b5cf6')">Roxo</button><button class="ghost" onclick="accent('#06b6d4')">Azul</button><button class="ghost" onclick="accent('#10b981')">Verde</button><button class="ghost" onclick="accent('#ec4899')">Rosa</button></div></div>
+ <div class="card"><h2>Backup dos seus dados</h2><p class="small">Exporte uma cópia para guardar. O backup contém seus registros pessoais.</p><button class="primary" onclick="backup()">Baixar backup</button><input type="file" id="restoreFile" accept="application/json" onchange="restore(event)"><button class="ghost" onclick="clearData()">Apagar todos os dados deste aparelho</button></div>
+ <div class="card"><h2>Sobre a privacidade</h2><p class="small">Seus dados ficam salvos neste navegador/aparelho. Isso não é uma conta online nem um cofre seguro: evite guardar senhas, dados bancários ou informações muito pessoais. Faça backups com cuidado.</p></div>
+</section>
+</main>
+<nav>
+ <button class="active" onclick="tab('home',this)"><span>🏠</span>Início</button>
+ <button onclick="tab('routine',this)"><span>⚽</span>Rotina</button>
+ <button onclick="tab('study',this)"><span>📚</span>Estudos</button>
+ <button onclick="tab('money',this)"><span>💰</span>Dinheiro</button>
+ <button onclick="tab('notes',this)"><span>📝</span>Notas</button>
+ <button onclick="tab('settings',this)"><span>⚙️</span>Mais</button>
+</nav>
+<script>
+const KEY='nexusEvolutionV1';
+const defaults={xp:0,habits:[],activities:[],studies:[],reading:[],money:[],notes:[],goal:{name:'',target:0,saved:0},accent:'#8b5cf6',focusSessions:0};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){data={...defaults}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function brl(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function tab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('heading').textContent=({home:'Minha evolução',routine:'Rotina e esporte',study:'Estudos e foco',money:'Dinheiro',notes:'Minhas notas',settings:'Configurações'})[id]}
+function addXP(n){data.xp+=n}
+function addHabit(){let v=document.getElementById('habitName').value.trim();if(!v)return;data.habits.push({id:Date.now(),name:v,category:document.getElementById('habitCategory').value,done:false});document.getElementById('habitName').value='';save()}
+function toggleHabit(id){let h=data.habits.find(x=>x.id===id);if(!h)return;h.done=!h.done;addXP(h.done?10:-10);save()}
+function del(arr,id){let i=data[arr].findIndex(x=>x.id===id);if(i>=0)data[arr].splice(i,1);save()}
+function addActivity(){let type=document.getElementById('activityType').value,mins=Number(document.getElementById('activityMinutes').value);if(!mins||mins<1||mins>300){alert('Informe uma duração entre 1 e 300 minutos.');return}data.activities.unshift({id:Date.now(),type,mins,note:document.getElementById('activityNote').value.trim(),date:new Date().toLocaleDateString('pt-BR')});addXP(10);document.getElementById('activityMinutes').value='';document.getElementById('activityNote').value='';save()}
+function addStudy(){let v=document.getElementById('studyName').value.trim();if(!v)return;data.studies.push({id:Date.now(),name:v,done:false});document.getElementById('studyName').value='';save()}
+function toggleStudy(id){let x=data.studies.find(x=>x.id===id);if(x){x.done=!x.done;addXP(x.done?5:-5);save()}}
+function addReading(){let book=document.getElementById('bookName').value.trim(),pages=Number(document.getElementById('pages').value);if(!book||pages<1)return;data.reading.unshift({id:Date.now(),book,pages,date:new Date().toLocaleDateString('pt-BR')});addXP(5);document.getElementById('pages').value='';save()}
+function addMoney(){let desc=document.getElementById('moneyDesc').value.trim(),value=Number(document.getElementById('moneyValue').value),type=document.getElementById('moneyType').value;if(!desc||!Number.isFinite(value)||value<=0){alert('Preencha a descrição e um valor válido.');return}data.money.unshift({id:Date.now(),desc,value,type});document.getElementById('moneyDesc').value='';document.getElementById('moneyValue').value='';save()}
+function saveGoal(){data.goal={name:document.getElementById('goalName').value.trim(),target:Number(document.getElementById('goalTarget').value)||0,saved:Number(document.getElementById('goalSaved').value)||0};save()}
+function addNote(){let title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteText').value.trim();if(!title&&!body)return;data.notes.unshift({id:Date.now(),title:title||'Sem título',body,date:new Date().toLocaleDateString('pt-BR')});document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';save()}
+function renderNotes(){let q=(document.getElementById('noteSearch')?.value||'').toLowerCase();document.getElementById('notesList').innerHTML=data.notes.filter(n=>(n.title+n.body).toLowerCase().includes(q)).map(n=>`<div class="item"><div class="grow"><b>${esc(n.title)}</b><div class="small">${esc(n.date)}</div><p class="note">${esc(n.body)}</p></div><button class="danger" onclick="del('notes',${n.id})">×</button></div>`).join('')||'<p class="small">Nenhuma nota encontrada.</p>'}
+function accent(c){data.accent=c;document.documentElement.style.setProperty('--accent',c);save()}
+function render(){
+ document.documentElement.style.setProperty('--accent',data.accent||defaults.accent);
+ let done=data.habits.filter(x=>x.done).length,inc=data.money.filter(x=>x.type==='in').reduce((a,x)=>a+x.value,0),out=data.money.filter(x=>x.type==='out').reduce((a,x)=>a+x.value,0),bal=inc-out;
+ document.getElementById('points').textContent=data.xp+' XP';document.getElementById('xpbar').style.width=(data.xp%100)+'%';document.getElementById('level').textContent='Nível '+(Math.floor(data.xp/100)+1)+' · '+(data.xp>=300?'Em evolução':data.xp>=100?'Criando ritmo':'Começando');
+ document.getElementById('habitStat').textContent=done+'/'+data.habits.length;document.getElementById('activityStat').textContent=data.activities.length;document.getElementById('focusStat').textContent=data.focusSessions;document.getElementById('moneyStat').textContent=brl(bal);
+ document.getElementById('todayList').innerHTML=data.habits.filter(x=>!x.done).slice(0,5).map(x=>'• '+esc(x.name)).join('<br>')||'Tudo em dia — ou adicione uma prioridade na aba Rotina.';
+ document.getElementById('habits').innerHTML=data.habits.map(x=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="toggleHabit(${x.id})"><div class="grow"><b>${esc(x.name)}</b><div class="small">${esc(x.category)}</div></div><button class="danger" onclick="del('habits',${x.id})">×</button></div>`).join('')||'<p class="small">Adicione seu primeiro hábito.</p>';
+ document.getElementById('activities').innerHTML=data.activities.slice(0,8).map(x=>`<div class="item"><div class="grow"><b>${esc(x.type)} · ${x.mins} min</b><div class="small">${esc(x.date)} ${esc(x.note)}</div></div><button class="danger" onclick="del('activities',${x.id})">×</button></div>`).join('');
+ document.getElementById('studies').innerHTML=data.studies.map(x=>`<div class="item"><input type="checkbox" ${x.done?'checked':''} onchange="toggleStudy(${x.id})"><span class="grow">${esc(x.name)}</span><button class="danger" onclick="del('studies',${x.id})">×</button></div>`).join('');
+ document.getElementById('reading').innerHTML=data.reading.slice(0,8).map(x=>`<div class="item"><span class="grow">${esc(x.book)} · ${x.pages} pág. <span class="small">${esc(x.date)}</span></span><button class="danger" onclick="del('reading',${x.id})">×</button></div>`).join('');
+ document.getElementById('balance').textContent=brl(bal);document.getElementById('income').textContent=brl(inc);document.getElementById('expense').textContent=brl(out);
+ document.getElementById('moneyList').innerHTML=data.money.map(x=>`<div class="item"><div class="grow"><b>${esc(x.desc)}</b><div class="small">${x.type==='in'?'Entrada':'Gasto'}</div></div><b style="color:${x.type==='in'?'var(--green)':'var(--red)'}">${x.type==='in'?'+':'−'} ${brl(x.value)}</b><button class="danger" onclick="del('money',${x.id})">×</button></div>`).join('');
+ document.getElementById('goalName').value=data.goal.name;document.getElementById('goalTarget').value=data.goal.target||'';document.getElementById('goalSaved').value=data.goal.saved||'';let pct=data.goal.target?Math.min(100,data.goal.saved/data.goal.target*100):0;document.getElementById('goalView').innerHTML=dat

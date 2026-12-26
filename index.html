@@ -17,7 +17,7 @@
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; min-height: 100vh; }
     
     header { padding: 16px 20px; background: #0d0b14; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     header h1 { font-size: 1.15rem; font-weight: 800; }
@@ -32,13 +32,15 @@
     
     input, select, textarea, button { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.95rem; margin-bottom: 10px; }
     textarea { resize: vertical; min-height: 75px; }
-    button.btn { background: var(--accent); color: #fff; font-weight: 700; border: none; cursor: pointer; margin-bottom: 0; }
-    button.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; cursor: pointer; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button.btn { background: var(--accent); color: #fff; font-weight: 700; border: none; margin-bottom: 0; }
+    button.btn:active { opacity: 0.8; }
+    button.btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
     
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .btn-green { background: var(--green); color: #fff; font-weight: 700; border: none; margin: 0; cursor: pointer; }
-    .btn-red { background: var(--red); color: #fff; font-weight: 700; border: none; margin: 0; cursor: pointer; }
+    .btn-green { background: var(--green); color: #fff; font-weight: 700; border: none; margin: 0; }
+    .btn-red { background: var(--red); color: #fff; font-weight: 700; border: none; margin: 0; }
     .btn-kiwify { background: #10b981; color: #fff; font-weight: 700; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 14px; border-radius: 14px; margin-bottom: 14px; }
 
     .pomo-display { font-size: 2.6rem; font-weight: 800; text-align: center; color: var(--accent); margin: 6px 0 12px; }
@@ -47,11 +49,11 @@
     .pill { background: rgba(139, 92, 246, 0.2); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem; }
 
     .item-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; background: #09070e; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .item-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
+    .item-left { display: flex; align-items: center; gap: 10px; flex: 1; padding: 4px 0; }
     .check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
     .done .check { background: var(--accent); }
     .done span { text-decoration: line-through; color: var(--muted); }
-    .del-btn { background: none; border: none; color: var(--muted); width: auto; padding: 4px 8px; margin: 0; font-size: 1.15rem; cursor: pointer; }
+    .del-btn { background: none; border: none; color: var(--muted); width: auto; padding: 6px 10px; margin: 0; font-size: 1.2rem; }
 
     .balance-val { font-size: 2.1rem; font-weight: 800; color: var(--accent); text-align: center; margin: 4px 0 12px; }
     .bar-track { height: 10px; background: #09070e; border-radius: 10px; overflow: hidden; display: flex; margin: 8px 0; }
@@ -62,27 +64,27 @@
     .val-out { color: var(--red); font-weight: 700; }
 
     .note-colors { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
-    .n-color { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+    .n-color { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; }
     .n-color.selected { border-color: #fff; transform: scale(1.15); }
     .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .note-card { border-radius: 14px; padding: 14px; border: 1px solid #ffffff1a; display: flex; flex-direction: column; justify-content: space-between; min-height: 125px; word-break: break-word; }
     .note-card h3 { font-size: 0.95rem; margin-bottom: 6px; color: #fff; }
     .note-card p { font-size: 0.85rem; color: #e2e8f0; white-space: pre-wrap; line-height: 1.35; }
     .note-actions { display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px solid #ffffff15; padding-top: 6px; }
-    .note-btn { background: none; border: none; color: #fff9; width: auto; padding: 2px 4px; margin: 0; font-size: 0.8rem; cursor: pointer; }
+    .note-btn { background: none; border: none; color: #fff9; width: auto; padding: 4px 6px; margin: 0; font-size: 0.85rem; }
 
     .bio-preview { text-align: center; padding: 22px 16px; border-radius: 20px; background: #1e1633; border: 1px solid var(--accent); margin-bottom: 14px; }
     .avatar { width: 74px; height: 74px; border-radius: 50%; background: var(--accent); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
     .bio-link { display: block; padding: 11px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; }
-    .theme-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.8rem; cursor: pointer; margin: 0; }
+    .theme-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: #09070e; color: var(--text); font-size: 0.8rem; margin: 0; }
 
     #pinOverlay { position: fixed; inset: 0; background: #09070e; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     #pinOverlay.show { display: flex; }
 
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #130f21; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0 14px; z-index: 20; }
-    nav button { background: none; border: none; color: var(--muted); width: auto; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; cursor: pointer; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #130f21; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 50; }
+    nav button { background: none; border: none; color: var(--muted); flex: 1; margin: 0; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; }
     nav button.active { color: var(--accent); font-weight: 700; }
-    nav span.icon { font-size: 1.25rem; }
+    nav span.icon { font-size: 1.3rem; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -92,21 +94,22 @@
     <h2 style="margin-bottom:6px;">Nexus Bloqueado</h2>
     <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">Digite seu PIN de 4 digitos</p>
     <input type="password" id="pinUnlockInput" maxlength="4" inputmode="numeric" placeholder="****" style="max-width:180px; text-align:center; font-size:1.5rem; letter-spacing:8px;">
-    <button class="btn" style="max-width:180px;" onclick="unlockApp()">Entrar</button>
+    <button class="btn" id="btnUnlock" style="max-width:180px;">Entrar</button>
     <p id="pinError" style="color:var(--red); font-size:0.85rem; margin-top:10px;"></p>
   </div>
 
   <header>
     <div><h1 id="headerTitle" style="display:inline;">Treino & Foco</h1><span class="badge-pro">PRO</span></div>
-    <div style="display:flex; gap:8px;">
-      <div style="width:18px;height:18px;border-radius:50%;background:#8b5cf6;cursor:pointer;" onclick="setAccent('#8b5cf6')"></div>
-      <div style="width:18px;height:18px;border-radius:50%;background:#ec4899;cursor:pointer;" onclick="setAccent('#ec4899')"></div>
-      <div style="width:18px;height:18px;border-radius:50%;background:#06b6d4;cursor:pointer;" onclick="setAccent('#06b6d4')"></div>
-      <div style="width:18px;height:18px;border-radius:50%;background:#10b981;cursor:pointer;" onclick="setAccent('#10b981')"></div>
+    <div style="display:flex; gap:10px;">
+      <div class="accent-dot" data-color="#8b5cf6" style="width:20px;height:20px;border-radius:50%;background:#8b5cf6;"></div>
+      <div class="accent-dot" data-color="#ec4899" style="width:20px;height:20px;border-radius:50%;background:#ec4899;"></div>
+      <div class="accent-dot" data-color="#06b6d4" style="width:20px;height:20px;border-radius:50%;background:#06b6d4;"></div>
+      <div class="accent-dot" data-color="#10b981" style="width:20px;height:20px;border-radius:50%;background:#10b981;"></div>
     </div>
   </header>
 
   <div class="container">
+    <!-- ABA 1 -->
     <div id="tab-treino" class="tab-content active">
       <div class="card">
         <h2>Grafico de Rendimento <span class="pill" id="scoreBadge">Pontos: 0</span></h2>
@@ -114,19 +117,19 @@
           <svg class="chart" id="workoutChart" viewBox="0 0 300 115"></svg>
         </div>
         <div class="row-2">
-          <button class="btn-green" onclick="logWorkout(1)">&#10003; Treinei (+1)</button>
-          <button class="btn-red" onclick="logWorkout(-1)">&#10005; Faltei (-1)</button>
+          <button class="btn-green" id="btnTreinei">&#10003; Treinei (+1)</button>
+          <button class="btn-red" id="btnFaltei">&#10005; Faltei (-1)</button>
         </div>
-        <button class="del-btn" style="width:100%; font-size:0.78rem; margin-top:6px;" onclick="resetChart()">Zerar grafico</button>
+        <button class="del-btn" id="btnResetChart" style="width:100%; font-size:0.8rem; margin-top:6px;">Zerar grafico</button>
       </div>
 
       <div class="card">
         <h2>Timer Pomodoro (Foco) <span class="pill" id="pomoStatus">Pronto</span></h2>
         <div class="pomo-display" id="pomoTimer">25:00</div>
         <div class="row-3">
-          <button class="btn" onclick="startPomo()">Iniciar</button>
-          <button class="theme-btn" onclick="pausePomo()">Pausar</button>
-          <button class="theme-btn" onclick="resetPomo()">Zerar</button>
+          <button class="btn" id="btnPomoStart">Iniciar</button>
+          <button class="theme-btn" id="btnPomoPause">Pausar</button>
+          <button class="theme-btn" id="btnPomoReset">Zerar</button>
         </div>
       </div>
 
@@ -140,11 +143,12 @@
             <option value="Baixa">Baixa</option>
           </select>
         </div>
-        <button class="btn" style="margin-top:10px;" onclick="addHabit()">+ Adicionar Meta</button>
+        <button class="btn" id="btnAddHabit" style="margin-top:10px;">+ Adicionar Meta</button>
         <div id="habitList" style="margin-top:12px;"></div>
       </div>
     </div>
 
+    <!-- ABA 2 -->
     <div id="tab-financas" class="tab-content">
       <a href="https://kiwify.com.br" target="_blank" class="btn-kiwify">
         <span>&#128640;</span> Abrir Painel Oficial Kiwify
@@ -173,8 +177,8 @@
           <input type="number" id="goalTarget" placeholder="Valor Meta (R$)">
         </div>
         <div class="row-2">
-          <button class="theme-btn" onclick="setGoal()">Definir Meta</button>
-          <button class="btn" onclick="addToGoal()">+ Guardar R$ 50</button>
+          <button class="theme-btn" id="btnSetGoal">Definir Meta</button>
+          <button class="btn" id="btnAddGoal">+ Guardar R$ 50</button>
         </div>
       </div>
 
@@ -188,11 +192,12 @@
             <option value="out">- Saida / Gasto</option>
           </select>
         </div>
-        <button class="btn" onclick="addFin()">Salvar Registro</button>
+        <button class="btn" id="btnAddFin">Salvar Registro</button>
         <div id="finList" style="margin-top:12px;"></div>
       </div>
     </div>
 
+    <!-- ABA 3 -->
     <div id="tab-notas" class="tab-content">
       <div class="card">
         <h2>Nova Nota Rapida</h2>
@@ -200,23 +205,24 @@
         <textarea id="noteBody" placeholder="Escreva suas anotacoes, senhas ou ideias..."></textarea>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <div class="note-colors" style="margin-bottom:0;">
-            <div class="n-color selected" style="background:#1e1633" onclick="selectNoteColor('#1e1633', this)"></div>
-            <div class="n-color" style="background:#31102f" onclick="selectNoteColor('#31102f', this)"></div>
-            <div class="n-color" style="background:#0f293a" onclick="selectNoteColor('#0f293a', this)"></div>
-            <div class="n-color" style="background:#0f2e24" onclick="selectNoteColor('#0f2e24', this)"></div>
-            <div class="n-color" style="background:#38260e" onclick="selectNoteColor('#38260e', this)"></div>
+            <div class="n-color selected" data-bg="#1e1633" style="background:#1e1633"></div>
+            <div class="n-color" data-bg="#31102f" style="background:#31102f"></div>
+            <div class="n-color" data-bg="#0f293a" style="background:#0f293a"></div>
+            <div class="n-color" data-bg="#0f2e24" style="background:#0f2e24"></div>
+            <div class="n-color" data-bg="#38260e" style="background:#38260e"></div>
           </div>
-          <label style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <label style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
             <input type="checkbox" id="notePrivate" style="width:auto; margin:0;"> Privada (PIN)
           </label>
         </div>
-        <button class="btn" onclick="addNote()">+ Salvar Nota</button>
+        <button class="btn" id="btnAddNote">+ Salvar Nota</button>
       </div>
 
-      <input type="text" id="searchNotes" placeholder="Buscar nas suas notas..." oninput="renderNotes()">
+      <input type="text" id="searchNotes" placeholder="Buscar nas suas notas...">
       <div class="notes-grid" id="notesGrid"></div>
     </div>
 
+    <!-- ABA 4 -->
     <div id="tab-perfil" class="tab-content">
       <div class="bio-preview">
         <div class="avatar" id="prevAvatar">&#128156;</div>
@@ -229,15 +235,15 @@
         <h2>Aparencia & Temas</h2>
         <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Fundo do Aplicativo:</p>
         <div class="row-3" style="margin-bottom:12px;">
-          <button class="theme-btn" onclick="setBg('#0d0b14', '#171326')">Roxo Escuro</button>
-          <button class="theme-btn" onclick="setBg('#000000', '#111111')">AMOLED Preto</button>
-          <button class="theme-btn" onclick="setBg('#09111e', '#111d33')">Azul Noite</button>
+          <button class="theme-btn bg-opt" data-bg="#0d0b14" data-card="#171326">Roxo Escuro</button>
+          <button class="theme-btn bg-opt" data-bg="#000000" data-card="#111111">AMOLED Preto</button>
+          <button class="theme-btn bg-opt" data-bg="#09111e" data-card="#111d33">Azul Noite</button>
         </div>
         <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Estilo de Fonte:</p>
         <div class="row-3">
-          <button class="theme-btn" onclick="setFont('-apple-system, BlinkMacSystemFont, sans-serif')">Moderna</button>
-          <button class="theme-btn" onclick="setFont('monospace')">Hacker / Tech</button>
-          <button class="theme-btn" onclick="setFont('Georgia, serif')">Classica</button>
+          <button class="theme-btn font-opt" data-font="-apple-system, BlinkMacSystemFont, sans-serif">Moderna</button>
+          <button class="theme-btn font-opt" data-font="monospace">Hacker / Tech</button>
+          <button class="theme-btn font-opt" data-font="Georgia, serif">Classica</button>
         </div>
       </div>
 
@@ -245,86 +251,99 @@
         <h2>Seguranca & Backup</h2>
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <input type="password" id="newPinInput" maxlength="4" inputmode="numeric" placeholder="Criar PIN (4 digitos)" style="margin-bottom:0;">
-          <button class="btn" style="width:120px;" onclick="savePin()">Salvar PIN</button>
+          <button class="btn" id="btnSavePin" style="width:120px;">Salvar PIN</button>
         </div>
         <div class="row-2">
-          <button class="btn-outline" onclick="exportBackup()">Baixar Backup</button>
-          <button class="btn-outline" onclick="document.getElementById('importFile').click()">Restaurar Backup</button>
-          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+          <button class="btn-outline" id="btnExport">Baixar Backup</button>
+          <button class="btn-outline" id="btnImportTrigger">Restaurar Backup</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;">
         </div>
       </div>
 
       <div class="card">
         <h2>Editar Cartao Digital</h2>
-        <input type="text" id="inpEmoji" placeholder="Emoji do Avatar" oninput="saveProfile()">
-        <input type="text" id="inpName" placeholder="Seu Nome" oninput="saveProfile()">
-        <input type="text" id="inpBio" placeholder="Sua Bio curta" oninput="saveProfile()">
+        <input type="text" id="inpEmoji" placeholder="Emoji do Avatar">
+        <input type="text" id="inpName" placeholder="Seu Nome">
+        <input type="text" id="inpBio" placeholder="Sua Bio curta">
         <input type="text" id="inpLinkTitle" placeholder="Nome do Botao (Ex: Kiwify / Instagram)">
         <input type="url" id="inpLinkUrl" placeholder="Link (Ex: https://...)">
-        <button class="btn" onclick="addLink()">+ Adicionar Botao de Link</button>
+        <button class="btn" id="btnAddLink">+ Adicionar Botao de Link</button>
       </div>
     </div>
   </div>
 
-  <nav>
-    <button class="active" onclick="switchTab('treino', 'Treino & Foco', this)"><span class="icon">&#128200;</span>Treino</button>
-    <button onclick="switchTab('financas', 'Financas & Kiwify', this)"><span class="icon">&#128176;</span>Kiwify</button>
-    <button onclick="switchTab('notas', 'Easy Notes', this)"><span class="icon">&#128221;</span>Notas</button>
-    <button onclick="switchTab('perfil', 'Perfil & Ajustes', this)"><span class="icon">&#9881;</span>Ajustes</button>
+  <nav id="bottomNav">
+    <button class="nav-btn active" data-tab="treino" data-title="Treino & Foco"><span class="icon">&#128200;</span>Treino</button>
+    <button class="nav-btn" data-tab="financas" data-title="Financas & Kiwify"><span class="icon">&#128176;</span>Kiwify</button>
+    <button class="nav-btn" data-tab="notas" data-title="Easy Notes"><span class="icon">&#128221;</span>Notas</button>
+    <button class="nav-btn" data-tab="perfil" data-title="Perfil & Ajustes"><span class="icon">&#9881;&#65039;</span>Ajustes</button>
   </nav>
 
   <script>
-    let state = JSON.parse(localStorage.getItem('nexusMasterPro')) || {
-      accent: '#8b5cf6', bg: '#0d0b14', card: '#171326', font: '-apple-system, BlinkMacSystemFont, sans-serif',
-      pin: '', workoutHistory: [0],
-      habits: [{ text: 'Treino do dia', prio: 'Alta', done: false }],
-      finances: [], goal: { name: 'Meta Principal', target: 1000, current: 0 },
-      notes: [{ title: 'Ideias de Vendas', body: 'Anotar estrategias da Kiwify aqui.', color: '#1e1633', pinned: true, priv: false }],
-      profile: { emoji: '💜', name: 'Nexus User', bio: 'Foco, Treino & Resultados', links: [] }
-    };
-    let selectedNoteColor = '#1e1633';
-    let unlockedPrivate = false;
-
-    function save() { try { localStorage.setItem('nexusMasterPro', JSON.stringify(state)); } catch(e) {} }
-
-    function setAccent(c) { state.accent = c; document.documentElement.style.setProperty('--accent', c); save(); renderChart(); }
-    function setBg(bg, card) { state.bg = bg; state.card = card; document.documentElement.style.setProperty('--bg', bg); document.documentElement.style.setProperty('--card', card); save(); }
-    function setFont(f) { state.font = f; document.documentElement.style.setProperty('--font', f); save(); }
-
-    if (state.pin) document.getElementById('pinOverlay').classList.add('show');
-    function savePin() {
-      const p = document.getElementById('newPinInput').value.trim();
-      if (p.length !== 4 && p.length !== 0) return alert('Digite 4 numeros ou deixe vazio para remover.');
-      state.pin = p; save();
-      alert(p ? 'PIN ativado com sucesso!' : 'PIN removido!');
-      document.getElementById('newPinInput').value = '';
-    }
-    function unlockApp() {
-      if (document.getElementById('pinUnlockInput').value === state.pin) {
-        document.getElementById('pinOverlay').classList.remove('show');
-        unlockedPrivate = true; renderNotes();
-      } else {
-        document.getElementById('pinError').innerText = 'PIN incorreto!';
+    document.addEventListener('DOMContentLoaded', function() {
+      var memStore = {};
+      function getStorage(key) {
+        try { return localStorage.getItem(key); } catch(e) { return memStore[key] || null; }
       }
-    }
+      function setStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch(e) { memStore[key] = val; }
+      }
 
-    function switchTab(tabId, title, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      document.getElementById('headerTitle').innerText = title;
-      btn.classList.add('active');
-    }
+      var savedData = null;
+      try { savedData = JSON.parse(getStorage('nexusMasterProV3')); } catch(e) {}
 
-    let pomoSec = 1500, pomoInterval = null;
-    function updatePomoUI() {
-      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
-      const s = String(pomoSec % 60).padStart(2, '0');
-      document.getElementById('pomoTimer').innerText = `${m}:${s}`;
-    }
-    function startPomo() {
-      if (pomoInterval) return;
-      document.getElementById('pomoStatus').innerText = 'Focando...';
-      pomoInterval = setInterval(() => {
-        if (pomoSec > 0) { pomoSec--; updatePomoUI(); }
-        else { clearInterval(pomoInterval); pomoInterval 
+      var state = savedData || {
+        accent: '#8b5cf6', bg: '#0d0b14', card: '#171326', font: '-apple-system, BlinkMacSystemFont, sans-serif',
+        pin: '', workoutHistory: [0],
+        habits: [{ text: 'Treino do dia', prio: 'Alta', done: false }],
+        finances: [], goal: { name: 'Meta Principal', target: 1000, current: 0 },
+        notes: [{ title: 'Ideias de Vendas', body: 'Anotar estrategias da Kiwify aqui.', color: '#1e1633', pinned: true, priv: false }],
+        profile: { emoji: '💜', name: 'Nexus User', bio: 'Foco, Treino & Resultados', links: [] }
+      };
+
+      var selectedNoteColor = '#1e1633';
+      var unlockedPrivate = false;
+
+      function save() { setStorage('nexusMasterProV3', JSON.stringify(state)); }
+
+      function applyTheme() {
+        document.documentElement.style.setProperty('--accent', state.accent);
+        document.documentElement.style.setProperty('--bg', state.bg);
+        document.documentElement.style.setProperty('--card', state.card);
+        document.documentElement.style.setProperty('--font', state.font);
+      }
+
+      // Navegacao entre abas
+      document.querySelectorAll('.nav-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var tabId = this.getAttribute('data-tab');
+          var title = this.getAttribute('data-title');
+          document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+          document.querySelectorAll('.nav-btn').forEach(function(el) { el.classList.remove('active'); });
+          document.getElementById('tab-' + tabId).classList.add('active');
+          document.getElementById('headerTitle').innerText = title;
+          this.classList.add('active');
+        });
+      });
+
+      // Cores do topo
+      document.querySelectorAll('.accent-dot').forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          state.accent = this.getAttribute('data-color');
+          applyTheme(); save(); renderChart();
+        });
+      });
+
+      // PIN
+      if (state.pin) document.getElementById('pinOverlay').classList.add('show');
+      document.getElementById('btnSavePin').addEventListener('click', function() {
+        var p = document.getElementById('newPinInput').value.trim();
+        if (p.length !== 4 && p.length !== 0) return alert('Digite 4 numeros ou deixe vazio para remover.');
+        state.pin = p; save();
+        alert(p ? 'PIN ativado!' : 'PIN removido!');
+        document.getElementById('newPinInput').value = '';
+      });
+      document.getElementById('btnUnlock').addEventListener('click', function() {
+        if (document.getElementById('pinUnlockInput').value === state.pin) {
+          document.getElementById('pinOverlay').classList.remove('show');
+        
